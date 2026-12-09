@@ -12,6 +12,9 @@ export const links = {
   github: 'https://github.com/jonasbpa',
   linkedin: 'https://www.linkedin.com/in/jonasbpa/',
   site: 'https://jonasbpa.dev',
+  facilitu: 'https://github.com/jonasbpa/facilitu',
+  messengerRelay: 'https://github.com/jonasbpa/orca-messenger-relay',
+  dbBackup: 'https://github.com/jonasbpa/db-backup',
   jsonToPostgresql: 'https://github.com/jonasbpa/json-to-postgresql',
 };
 
@@ -24,6 +27,21 @@ export type Project = {
   tags: string[];
   href?: string;
   status?: string;
+  brand?: Brand;
+};
+
+/** A project's own identity: a square monogram and its brand colors per theme. */
+export type Brand = {
+  mark: string;
+  light: { ground: string; ink: string };
+  dark: { ground: string; ink: string };
+};
+
+// From jonasbpa/facilitu (apps/web/public/favicon.svg and its brand tokens).
+const facilituBrand: Brand = {
+  mark: 'M10 7H23V11.5H14.5V14.5H21.5V18.5H14.5V25H10Z',
+  light: { ground: '#0b6b4f', ink: '#ffffff' },
+  dark: { ground: '#3dbb8c', ink: '#04140e' },
 };
 
 type Entry = { company: string; role: string; period: string; note: string };
@@ -49,7 +67,7 @@ export type Content = {
 };
 
 const tags = {
-  backend: ['NestJS', '.NET', 'Node.js', 'Go', 'Python', 'Socket.IO', 'BullMQ', 'RabbitMQ'],
+  backend: ['NestJS', '.NET', 'Node.js', 'Go', 'Rust', 'Python', 'Socket.IO', 'BullMQ', 'RabbitMQ'],
   frontend: ['React', 'Vite', 'TanStack', 'Redux', 'React Native', 'Expo'],
   messaging: ['WhatsApp Cloud API', 'Baileys', 'Whatsmeow', 'Telegram', 'Instagram', 'Webhooks'],
   infra: ['Docker', 'Docker Swarm', 'Kubernetes', 'k3s', 'GitHub Actions', 'AWS', 'Azure', 'Cloudflare'],
@@ -58,10 +76,10 @@ const tags = {
   chatlabel: ['.NET', 'React', 'Node.js', 'Go', 'k3s', 'Redis'],
   rapid: ['NestJS', 'BullMQ', 'TypeORM', 'React', 'Kubernetes'],
   otimus: ['TypeScript', 'Node.js', 'REST'],
-  facilitoo: ['NestJS', 'PostgreSQL', 'Prisma', 'React', 'Expo', 'Open Finance'],
-  kindle: ['TypeScript', 'Telegram', 'PostgreSQL', 'Docker'],
+  facilitu: ['NestJS', 'Prisma', 'PostgreSQL', 'BullMQ', 'React', 'Expo', 'Pluggy'],
+  relay: ['Rust', 'Tokio', 'SQLite', 'Telegram', 'Whatsmeow', 'Baileys', 'whisper.cpp'],
+  backup: ['Docker', 'GHCR', 'PostgreSQL', 'Redis', 'age', 'rclone'],
   jsonPg: ['Bun', 'TypeScript', 'PostgreSQL'],
-  cs2: ['React', 'MUI', 'NestJS', 'Fastify', 'PHP'],
 };
 
 const en: Content = {
@@ -70,12 +88,12 @@ const en: Content = {
     description:
       'Full-stack engineer working with TypeScript, .NET, infrastructure and DevOps. Open to remote roles and freelance projects.',
   },
-  nav: { services: 'Services', work: 'Work', products: 'Products', experience: 'Experience', contact: 'Contact', switchLang: 'PT' },
+  nav: { services: 'Services', work: 'Work', products: 'Open source', experience: 'Experience', contact: 'Contact', switchLang: 'PT' },
   hero: {
     role: 'Full-stack engineer.',
     tagline: 'TypeScript, .NET, infrastructure and DevOps.',
     summary:
-      'I build and run SaaS products end to end: APIs, real-time messaging, background queues, web and mobile frontends, and the Kubernetes clusters they run on. I have been writing code since I was nine, and I care about keeping it clean, tested and ready to scale.',
+      'I build and run SaaS products end to end: APIs, real-time messaging, background queues, web and mobile frontends, and the Kubernetes clusters they run on. Outside work I build open-source projects, led by Facilitu, a household finance app. I have been writing code since I was nine, and I care about keeping it clean, tested and ready to scale.',
     availability: 'Open to remote roles and freelance projects',
     emailCta: 'Email me',
     meta: 'Curitiba, Brazil · UTC−3 · English and Portuguese',
@@ -119,37 +137,41 @@ const en: Content = {
     ],
   },
   products: {
-    label: '// products and side projects',
-    title: 'Things I build for myself',
+    label: '// open source',
+    title: 'Projects I build in the open',
     items: [
       {
-        name: 'Facilitoo',
-        kind: 'Household finance planner',
-        status: 'In development',
-        body: 'Aggregates bank accounts and credit cards through Open Finance, reads card bills, categorizes spending and adds budgets, goals and cash flow forecasts, shared within a household.',
-        tags: tags.facilitoo,
+        name: 'Facilitu',
+        brand: facilituBrand,
+        kind: 'Household finance app',
+        status: 'AGPL-3.0',
+        body: 'Self-hosted finance for Brazilian families: accounts, credit card bills and installments, budgets, goals and cash flow forecasts, shared within the household while private accounts stay private. Optional Open Finance sync through Pluggy and an AI assistant. Web app and Android.',
+        tags: tags.facilitu,
+        href: links.facilitu,
       },
       {
-        name: 'Kindle Converter Bot',
-        kind: 'Telegram bot',
-        status: 'Live, private',
-        body: 'Converts images, PDFs and MOBI files to EPUB with Calibre and emails them straight to each user’s Kindle. License-key access with admin tooling.',
-        tags: tags.kindle,
+        name: 'orca-messenger-relay',
+        kind: 'Telegram and WhatsApp relay',
+        status: 'MIT',
+        body: 'One Rust binary that connects Telegram and WhatsApp to an Orca bot, with WhatsApp on whatsapp-rust, whatsmeow or Baileys connectors. Messages from allowed senders reach the bot’s signed webhook in batches, with voice notes transcribed locally, and its replies, edits, deletes, stickers, locations, contacts and questions go back to the chat. Nothing is lost in a crash.',
+        tags: tags.relay,
+        href: links.messengerRelay,
+      },
+      {
+        name: 'db-backup',
+        kind: 'Encrypted backup container',
+        status: 'MIT',
+        body: 'Public multi-arch image on GHCR that backs up PostgreSQL, Redis, files and S3 buckets to Cloudflare R2, AWS S3, MinIO or a local directory. Archives are encrypted with age, so the host that makes them cannot read them, and every upload is read back and verified. Daily, weekly and monthly retention, one-command restores and Healthchecks alerts.',
+        tags: tags.backup,
+        href: links.dbBackup,
       },
       {
         name: 'json-to-postgresql',
-        kind: 'Open source CLI',
-        status: 'Open source',
+        kind: 'Data import CLI',
+        status: 'MIT',
         body: 'Imports JSON collections into PostgreSQL, auto-detecting column types and creating one table per collection.',
         tags: tags.jsonPg,
         href: links.jsonToPostgresql,
-      },
-      {
-        name: 'CS2 server tooling',
-        kind: 'Gaming side project',
-        status: 'Side project',
-        body: 'Web panel and game-server plugins for a community Counter-Strike 2 server: React and MUI frontend, NestJS on Fastify backend.',
-        tags: tags.cs2,
       },
     ],
   },
@@ -182,12 +204,12 @@ const pt: Content = {
     description:
       'Engenheiro full-stack com TypeScript, .NET, infraestrutura e DevOps. Disponível para vagas remotas e projetos freelance.',
   },
-  nav: { services: 'Serviços', work: 'Trabalhos', products: 'Produtos', experience: 'Experiência', contact: 'Contato', switchLang: 'EN' },
+  nav: { services: 'Serviços', work: 'Trabalhos', products: 'Open source', experience: 'Experiência', contact: 'Contato', switchLang: 'EN' },
   hero: {
     role: 'Engenheiro full-stack.',
     tagline: 'TypeScript, .NET, infraestrutura e DevOps.',
     summary:
-      'Construo e opero produtos SaaS de ponta a ponta: APIs, mensageria em tempo real, filas, frontends web e mobile e os clusters Kubernetes onde tudo roda. Programo desde os nove anos e me dedico a manter o código limpo, testado e pronto para escalar.',
+      'Construo e opero produtos SaaS de ponta a ponta: APIs, mensageria em tempo real, filas, frontends web e mobile e os clusters Kubernetes onde tudo roda. Fora do trabalho, desenvolvo projetos open source, com destaque para o Facilitu, um app de finanças da família. Programo desde os nove anos e me dedico a manter o código limpo, testado e pronto para escalar.',
     availability: 'Disponível para vagas remotas e projetos freelance',
     emailCta: 'Mande um e-mail',
     meta: 'Curitiba, Brasil · UTC−3 · Português e inglês',
@@ -231,37 +253,41 @@ const pt: Content = {
     ],
   },
   products: {
-    label: '// produtos e projetos pessoais',
-    title: 'O que construo para mim',
+    label: '// open source',
+    title: 'Projetos que desenvolvo em código aberto',
     items: [
       {
-        name: 'Facilitoo',
-        kind: 'Planejador financeiro familiar',
-        status: 'Em desenvolvimento',
-        body: 'Reúne contas e cartões via Open Finance, lê as faturas, categoriza os gastos e oferece orçamentos, metas e previsão de fluxo de caixa, compartilhados pela família.',
-        tags: tags.facilitoo,
+        name: 'Facilitu',
+        brand: facilituBrand,
+        kind: 'App de finanças da família',
+        status: 'AGPL-3.0',
+        body: 'Finanças self-hosted para famílias brasileiras: contas, faturas e parcelas do cartão, orçamentos, metas e previsão de fluxo de caixa, compartilhados pela família sem expor as contas privadas. Sincronização opcional via Open Finance com a Pluggy e assistente de IA. App web e Android.',
+        tags: tags.facilitu,
+        href: links.facilitu,
       },
       {
-        name: 'Kindle Converter Bot',
-        kind: 'Bot de Telegram',
-        status: 'No ar, privado',
-        body: 'Converte imagens, PDFs e arquivos MOBI para EPUB com o Calibre e envia direto para o Kindle de cada usuário. Acesso por chave de licença, com ferramentas de administração.',
-        tags: tags.kindle,
+        name: 'orca-messenger-relay',
+        kind: 'Relay de Telegram e WhatsApp',
+        status: 'MIT',
+        body: 'Um único binário em Rust que conecta Telegram e WhatsApp a um bot do Orca, com WhatsApp via conectores whatsapp-rust, whatsmeow ou Baileys. As mensagens de remetentes autorizados chegam em lotes ao webhook assinado do bot, com áudios transcritos localmente, e as respostas, edições, exclusões, figurinhas, localizações, contatos e perguntas do bot voltam para a conversa. Nada se perde numa queda.',
+        tags: tags.relay,
+        href: links.messengerRelay,
+      },
+      {
+        name: 'db-backup',
+        kind: 'Container de backup criptografado',
+        status: 'MIT',
+        body: 'Imagem pública multi-arquitetura no GHCR que faz backup de PostgreSQL, Redis, arquivos e buckets S3 para Cloudflare R2, AWS S3, MinIO ou um diretório local. Os arquivos são criptografados com age, então o host que gera o backup não consegue lê-lo, e cada upload é relido e verificado. Retenção diária, semanal e mensal, restauração com um comando e alertas do Healthchecks.',
+        tags: tags.backup,
+        href: links.dbBackup,
       },
       {
         name: 'json-to-postgresql',
-        kind: 'CLI open source',
-        status: 'Open source',
+        kind: 'CLI de importação de dados',
+        status: 'MIT',
         body: 'Importa coleções JSON para o PostgreSQL, detectando os tipos das colunas e criando uma tabela por coleção.',
         tags: tags.jsonPg,
         href: links.jsonToPostgresql,
-      },
-      {
-        name: 'Ferramentas para servidor de CS2',
-        kind: 'Projeto pessoal de games',
-        status: 'Projeto pessoal',
-        body: 'Painel web e plugins para um servidor comunitário de Counter-Strike 2: frontend em React e MUI, backend NestJS com Fastify.',
-        tags: tags.cs2,
       },
     ],
   },
