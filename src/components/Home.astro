@@ -103,7 +103,11 @@ const year = new Date().getFullYear();
             <article class="card">
               <div class="card-top">
                 <p class="kind mono">{p.kind}</p>
-                {p.status && <p class="badge mono">{p.status}</p>}
+                {p.status && (
+                  <a class="badge mono" href={p.status.href} target="_blank" rel="noopener">
+                    {p.status.label} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
               <h3>
                 {p.href ? (
@@ -411,6 +415,7 @@ const year = new Date().getFullYear();
   }
   .card-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
@@ -425,6 +430,10 @@ const year = new Date().getFullYear();
     border-radius: 999px;
     padding: 1px 8px;
     white-space: nowrap;
+    text-decoration: none;
+  }
+  .card .badge:hover {
+    text-decoration: underline;
   }
 
   .split {

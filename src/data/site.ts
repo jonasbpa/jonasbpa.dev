@@ -12,6 +12,12 @@ export const links = {
   github: 'https://github.com/jonasbpa',
   linkedin: 'https://www.linkedin.com/in/jonasbpa/',
   site: 'https://jonasbpa.dev',
+  facilitu: 'https://github.com/jonasbpa/facilitu',
+  facilituReleases: 'https://github.com/jonasbpa/facilitu/releases',
+  orcaMessengerRelay: 'https://github.com/jonasbpa/orca-messenger-relay',
+  orcaMessengerRelayRewrite: 'https://github.com/jonasbpa/orca-messenger-relay/pull/1',
+  dbBackup: 'https://github.com/jonasbpa/db-backup',
+  dbBackupImage: 'https://github.com/jonasbpa/db-backup/pull/1',
   jsonToPostgresql: 'https://github.com/jonasbpa/json-to-postgresql',
 };
 
@@ -23,7 +29,7 @@ export type Project = {
   body: string;
   tags: string[];
   href?: string;
-  status?: string;
+  status?: { label: string; href: string };
 };
 
 type Entry = { company: string; role: string; period: string; note: string };
@@ -49,7 +55,7 @@ export type Content = {
 };
 
 const tags = {
-  backend: ['NestJS', '.NET', 'Node.js', 'Go', 'Python', 'Socket.IO', 'BullMQ', 'RabbitMQ'],
+  backend: ['TypeScript', 'NestJS', '.NET', 'Node.js', 'Go', 'Rust', 'Python', 'Socket.IO', 'BullMQ', 'RabbitMQ'],
   frontend: ['React', 'Vite', 'TanStack', 'Redux', 'React Native', 'Expo'],
   messaging: ['WhatsApp Cloud API', 'Baileys', 'Whatsmeow', 'Telegram', 'Instagram', 'Webhooks'],
   infra: ['Docker', 'Docker Swarm', 'Kubernetes', 'k3s', 'GitHub Actions', 'AWS', 'Azure', 'Cloudflare'],
@@ -58,10 +64,10 @@ const tags = {
   chatlabel: ['.NET', 'React', 'Node.js', 'Go', 'k3s', 'Redis'],
   rapid: ['NestJS', 'BullMQ', 'TypeORM', 'React', 'Kubernetes'],
   otimus: ['TypeScript', 'Node.js', 'REST'],
-  facilitoo: ['NestJS', 'PostgreSQL', 'Prisma', 'React', 'Expo', 'Open Finance'],
-  kindle: ['TypeScript', 'Telegram', 'PostgreSQL', 'Docker'],
+  facilitu: ['NestJS', 'React', 'Expo', 'PostgreSQL', 'AGPL-3.0-or-later'],
+  relay: ['TypeScript', 'Rust', 'Go', 'Node.js'],
+  backup: ['Docker', 'PostgreSQL', 'Redis', 'age', 'S3'],
   jsonPg: ['Bun', 'TypeScript', 'PostgreSQL'],
-  cs2: ['React', 'MUI', 'NestJS', 'Fastify', 'PHP'],
 };
 
 const en: Content = {
@@ -70,7 +76,7 @@ const en: Content = {
     description:
       'Full-stack engineer working with TypeScript, .NET, infrastructure and DevOps. Open to remote roles and freelance projects.',
   },
-  nav: { services: 'Services', work: 'Work', products: 'Products', experience: 'Experience', contact: 'Contact', switchLang: 'PT' },
+  nav: { services: 'Services', work: 'Work', products: 'Projects', experience: 'Experience', contact: 'Contact', switchLang: 'PT' },
   hero: {
     role: 'Full-stack engineer.',
     tagline: 'TypeScript, .NET, infrastructure and DevOps.',
@@ -119,37 +125,39 @@ const en: Content = {
     ],
   },
   products: {
-    label: '// products and side projects',
-    title: 'Things I build for myself',
+    label: '// personal projects',
+    title: 'Open source and tools',
     items: [
       {
-        name: 'Facilitoo',
+        name: 'Facilitu',
         kind: 'Household finance planner',
-        status: 'In development',
-        body: 'Aggregates bank accounts and credit cards through Open Finance, reads card bills, categorizes spending and adds budgets, goals and cash flow forecasts, shared within a household.',
-        tags: tags.facilitoo,
+        status: { label: 'Releases on GHCR', href: links.facilituReleases },
+        body: 'Self-hosted finance planner for Brazilian families to track spending, card bills and budgets together. Optional features include Pluggy Open Finance sync and an AI assistant.',
+        tags: tags.facilitu,
+        href: links.facilitu,
       },
       {
-        name: 'Kindle Converter Bot',
-        kind: 'Telegram bot',
-        status: 'Live, private',
-        body: 'Converts images, PDFs and MOBI files to EPUB with Calibre and emails them straight to each user’s Kindle. License-key access with admin tooling.',
-        tags: tags.kindle,
+        name: 'orca-messenger-relay',
+        kind: 'Messaging relay',
+        status: { label: 'Rust rewrite PR', href: links.orcaMessengerRelayRewrite },
+        body: 'Self-hosted relay for Telegram and WhatsApp between users and Orca bots. The current version uses NestJS and Go. A Rust rewrite is in progress with pluggable connectors, Go and Node.js examples, and Standard Webhooks signing.',
+        tags: tags.relay,
+        href: links.orcaMessengerRelay,
+      },
+      {
+        name: 'db-backup',
+        kind: 'Backup container',
+        status: { label: 'Container PR', href: links.dbBackupImage },
+        body: 'Container in development for age-encrypted PostgreSQL backups to S3-compatible storage such as Cloudflare R2. It supports optional Redis, file and S3 object backups, plus verification, retention, restore and Healthchecks.io alerts.',
+        tags: tags.backup,
+        href: links.dbBackup,
       },
       {
         name: 'json-to-postgresql',
-        kind: 'Open source CLI',
-        status: 'Open source',
+        kind: 'Data import CLI',
         body: 'Imports JSON collections into PostgreSQL, auto-detecting column types and creating one table per collection.',
         tags: tags.jsonPg,
         href: links.jsonToPostgresql,
-      },
-      {
-        name: 'CS2 server tooling',
-        kind: 'Gaming side project',
-        status: 'Side project',
-        body: 'Web panel and game-server plugins for a community Counter-Strike 2 server: React and MUI frontend, NestJS on Fastify backend.',
-        tags: tags.cs2,
       },
     ],
   },
@@ -182,7 +190,7 @@ const pt: Content = {
     description:
       'Engenheiro full-stack com TypeScript, .NET, infraestrutura e DevOps. Disponível para vagas remotas e projetos freelance.',
   },
-  nav: { services: 'Serviços', work: 'Trabalhos', products: 'Produtos', experience: 'Experiência', contact: 'Contato', switchLang: 'EN' },
+  nav: { services: 'Serviços', work: 'Trabalhos', products: 'Projetos', experience: 'Experiência', contact: 'Contato', switchLang: 'EN' },
   hero: {
     role: 'Engenheiro full-stack.',
     tagline: 'TypeScript, .NET, infraestrutura e DevOps.',
@@ -231,37 +239,39 @@ const pt: Content = {
     ],
   },
   products: {
-    label: '// produtos e projetos pessoais',
-    title: 'O que construo para mim',
+    label: '// projetos pessoais',
+    title: 'Código aberto e ferramentas',
     items: [
       {
-        name: 'Facilitoo',
+        name: 'Facilitu',
         kind: 'Planejador financeiro familiar',
-        status: 'Em desenvolvimento',
-        body: 'Reúne contas e cartões via Open Finance, lê as faturas, categoriza os gastos e oferece orçamentos, metas e previsão de fluxo de caixa, compartilhados pela família.',
-        tags: tags.facilitoo,
+        status: { label: 'Versões no GHCR', href: links.facilituReleases },
+        body: 'Planejador financeiro auto-hospedado para famílias brasileiras acompanharem gastos, faturas e orçamentos em conjunto. A sincronização via Open Finance da Pluggy e o assistente de IA são opcionais.',
+        tags: tags.facilitu,
+        href: links.facilitu,
       },
       {
-        name: 'Kindle Converter Bot',
-        kind: 'Bot de Telegram',
-        status: 'No ar, privado',
-        body: 'Converte imagens, PDFs e arquivos MOBI para EPUB com o Calibre e envia direto para o Kindle de cada usuário. Acesso por chave de licença, com ferramentas de administração.',
-        tags: tags.kindle,
+        name: 'orca-messenger-relay',
+        kind: 'Gateway de mensageria',
+        status: { label: 'PR da reescrita em Rust', href: links.orcaMessengerRelayRewrite },
+        body: 'Gateway auto-hospedado que conecta usuários do Telegram e do WhatsApp a bots do Orca. A versão atual usa NestJS e Go. A reescrita em Rust está em andamento, com conectores plugáveis, exemplos em Go e Node.js e assinatura via Standard Webhooks.',
+        tags: tags.relay,
+        href: links.orcaMessengerRelay,
+      },
+      {
+        name: 'db-backup',
+        kind: 'Container de backup',
+        status: { label: 'PR do container', href: links.dbBackupImage },
+        body: 'Container em desenvolvimento para backups do PostgreSQL criptografados com age em armazenamento compatível com S3, como Cloudflare R2. Inclui backups opcionais de Redis, arquivos e objetos S3, além de verificação, retenção, restauração e alertas do Healthchecks.io.',
+        tags: tags.backup,
+        href: links.dbBackup,
       },
       {
         name: 'json-to-postgresql',
-        kind: 'CLI open source',
-        status: 'Open source',
+        kind: 'CLI de importação de dados',
         body: 'Importa coleções JSON para o PostgreSQL, detectando os tipos das colunas e criando uma tabela por coleção.',
         tags: tags.jsonPg,
         href: links.jsonToPostgresql,
-      },
-      {
-        name: 'Ferramentas para servidor de CS2',
-        kind: 'Projeto pessoal de games',
-        status: 'Projeto pessoal',
-        body: 'Painel web e plugins para um servidor comunitário de Counter-Strike 2: frontend em React e MUI, backend NestJS com Fastify.',
-        tags: tags.cs2,
       },
     ],
   },
