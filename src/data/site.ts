@@ -15,6 +15,7 @@ export const links = {
   facilitu: 'https://github.com/jonasbpa/facilitu',
   messengerRelay: 'https://github.com/jonasbpa/orca-messenger-relay',
   dbBackup: 'https://github.com/jonasbpa/db-backup',
+  jsonToPostgresql: 'https://github.com/jonasbpa/json-to-postgresql',
 };
 
 type Card = { title: string; body: string; tags: string[] };
@@ -62,7 +63,8 @@ const tags = {
   otimus: ['TypeScript', 'Node.js', 'REST'],
   facilitu: ['NestJS', 'Prisma', 'PostgreSQL', 'BullMQ', 'React', 'Expo', 'Pluggy'],
   relay: ['NestJS', 'Go', 'Whatsmeow', 'Telegram', 'SQLite', 'whisper.cpp'],
-  backup: ['Docker', 'Shell', 'PostgreSQL', 'Redis', 'age', 'rclone'],
+  backup: ['Docker', 'GHCR', 'PostgreSQL', 'Redis', 'age', 'rclone'],
+  jsonPg: ['Bun', 'TypeScript', 'PostgreSQL'],
 };
 
 const en: Content = {
@@ -143,9 +145,17 @@ const en: Content = {
         name: 'db-backup',
         kind: 'Encrypted backup container',
         status: 'MIT',
-        body: 'Backs up PostgreSQL, Redis, files and S3 buckets to Cloudflare R2, AWS S3 or any S3-compatible storage. Archives are encrypted with age, so the host that makes them cannot read them, and every upload is read back and verified. Retention, restore and Healthchecks alerts built in.',
+        body: 'Public multi-arch image on GHCR that backs up PostgreSQL, Redis, files and S3 buckets to Cloudflare R2, AWS S3, MinIO or a local directory. Archives are encrypted with age, so the host that makes them cannot read them, and every upload is read back and verified. Daily, weekly and monthly retention, one-command restores and Healthchecks alerts.',
         tags: tags.backup,
         href: links.dbBackup,
+      },
+      {
+        name: 'json-to-postgresql',
+        kind: 'Data import CLI',
+        status: 'MIT',
+        body: 'Imports JSON collections into PostgreSQL, auto-detecting column types and creating one table per collection.',
+        tags: tags.jsonPg,
+        href: links.jsonToPostgresql,
       },
     ],
   },
@@ -250,9 +260,17 @@ const pt: Content = {
         name: 'db-backup',
         kind: 'Container de backup criptografado',
         status: 'MIT',
-        body: 'Faz backup de PostgreSQL, Redis, arquivos e buckets S3 para Cloudflare R2, AWS S3 ou qualquer storage compatível com S3. Os arquivos são criptografados com age, então o host que gera o backup não consegue lê-lo, e cada upload é relido e verificado. Retenção, restauração e alertas do Healthchecks inclusos.',
+        body: 'Imagem pública multi-arquitetura no GHCR que faz backup de PostgreSQL, Redis, arquivos e buckets S3 para Cloudflare R2, AWS S3, MinIO ou um diretório local. Os arquivos são criptografados com age, então o host que gera o backup não consegue lê-lo, e cada upload é relido e verificado. Retenção diária, semanal e mensal, restauração com um comando e alertas do Healthchecks.',
         tags: tags.backup,
         href: links.dbBackup,
+      },
+      {
+        name: 'json-to-postgresql',
+        kind: 'CLI de importação de dados',
+        status: 'MIT',
+        body: 'Importa coleções JSON para o PostgreSQL, detectando os tipos das colunas e criando uma tabela por coleção.',
+        tags: tags.jsonPg,
+        href: links.jsonToPostgresql,
       },
     ],
   },
