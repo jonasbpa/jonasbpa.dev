@@ -93,7 +93,7 @@ const en: Content = {
     role: 'Full-stack engineer.',
     tagline: 'TypeScript, .NET, infrastructure and DevOps.',
     summary:
-      'I build and run SaaS products end to end: APIs, real-time messaging, background queues, web and mobile frontends, and the Kubernetes clusters they run on. Outside work I maintain open-source, self-hosted tools, led by Facilitu, a household finance app. I have been writing code since I was nine, and I care about keeping it clean, tested and ready to scale.',
+      'I build and run SaaS products end to end: APIs, real-time messaging, background queues, web and mobile frontends, and the Kubernetes clusters they run on. Outside work I build open-source projects, led by Facilitu, a household finance app. I have been writing code since I was nine, and I care about keeping it clean, tested and ready to scale.',
     availability: 'Open to remote roles and freelance projects',
     emailCta: 'Email me',
     meta: 'Curitiba, Brazil · UTC−3 · English and Portuguese',
@@ -138,7 +138,7 @@ const en: Content = {
   },
   products: {
     label: '// open source',
-    title: 'Self-hosted tools I build and maintain',
+    title: 'Projects I build in the open',
     items: [
       {
         name: 'Facilitu',
@@ -209,7 +209,7 @@ const pt: Content = {
     role: 'Engenheiro full-stack.',
     tagline: 'TypeScript, .NET, infraestrutura e DevOps.',
     summary:
-      'Construo e opero produtos SaaS de ponta a ponta: APIs, mensageria em tempo real, filas, frontends web e mobile e os clusters Kubernetes onde tudo roda. Fora do trabalho, mantenho ferramentas open source e self-hosted, com destaque para o Facilitu, um app de finanças da família. Programo desde os nove anos e me dedico a manter o código limpo, testado e pronto para escalar.',
+      'Construo e opero produtos SaaS de ponta a ponta: APIs, mensageria em tempo real, filas, frontends web e mobile e os clusters Kubernetes onde tudo roda. Fora do trabalho, desenvolvo projetos open source, com destaque para o Facilitu, um app de finanças da família. Programo desde os nove anos e me dedico a manter o código limpo, testado e pronto para escalar.',
     availability: 'Disponível para vagas remotas e projetos freelance',
     emailCta: 'Mande um e-mail',
     meta: 'Curitiba, Brasil · UTC−3 · Português e inglês',
@@ -254,7 +254,7 @@ const pt: Content = {
   },
   products: {
     label: '// open source',
-    title: 'Ferramentas self-hosted que construo e mantenho',
+    title: 'Projetos que desenvolvo em código aberto',
     items: [
       {
         name: 'Facilitu',
