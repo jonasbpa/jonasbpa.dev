@@ -51,7 +51,7 @@ export type Content = {
 };
 
 const tags = {
-  backend: ['NestJS', '.NET', 'Node.js', 'Go', 'Python', 'Socket.IO', 'BullMQ', 'RabbitMQ'],
+  backend: ['NestJS', '.NET', 'Node.js', 'Go', 'Rust', 'Python', 'Socket.IO', 'BullMQ', 'RabbitMQ'],
   frontend: ['React', 'Vite', 'TanStack', 'Redux', 'React Native', 'Expo'],
   messaging: ['WhatsApp Cloud API', 'Baileys', 'Whatsmeow', 'Telegram', 'Instagram', 'Webhooks'],
   infra: ['Docker', 'Docker Swarm', 'Kubernetes', 'k3s', 'GitHub Actions', 'AWS', 'Azure', 'Cloudflare'],
