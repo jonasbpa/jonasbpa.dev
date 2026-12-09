@@ -1,3 +1,5 @@
+import type { IconName } from './icons';
+
 export type Lang = 'en' | 'pt';
 
 export const langs: Lang[] = ['en', 'pt'];
@@ -18,7 +20,7 @@ export const links = {
   jsonToPostgresql: 'https://github.com/jonasbpa/json-to-postgresql',
 };
 
-type Card = { title: string; body: string; tags: string[] };
+type Card = { title: string; body: string; tags: string[]; icon: IconName };
 
 export type Project = {
   name: string;
@@ -30,9 +32,19 @@ export type Project = {
   brand?: Brand;
 };
 
-/** A project's own identity: a square monogram and its brand colors per theme. */
+/**
+ * A project's identity: a square tile in its brand colors per theme, holding
+ * one of a monogram path (32x32 box), a local logo asset (drawn as a mask in
+ * the ink color, or as-is on a white tile when `fullColor` is set) or an icon
+ * from the site set. A `bare` logo drops the tile and is drawn transparent in
+ * the ground color (or as-is when `fullColor`).
+ */
 export type Brand = {
-  mark: string;
+  mark?: string;
+  logo?: string;
+  fullColor?: boolean;
+  bare?: boolean;
+  icon?: IconName;
   light: { ground: string; ink: string };
   dark: { ground: string; ink: string };
 };
@@ -42,6 +54,52 @@ const facilituBrand: Brand = {
   mark: 'M10 7H23V11.5H14.5V14.5H21.5V18.5H14.5V25H10Z',
   light: { ground: '#0b6b4f', ink: '#ffffff' },
   dark: { ground: '#3dbb8c', ink: '#04140e' },
+};
+
+// Provided by the owner (ChatLabel's white-label logo); two colors, so it is shown as-is.
+const chatlabelBrand: Brand = {
+  logo: '/logos/chatlabel.png',
+  fullColor: true,
+  bare: true,
+  light: { ground: '#0a3fd8', ink: '#ffffff' },
+  dark: { ground: '#4d7dff', ink: '#ffffff' },
+};
+
+// From the Rapid frontend (apps/mkt-frontend/public/assets/images/logo/rapid-icon-outline.svg).
+const rapidBrand: Brand = {
+  logo: '/logos/rapid.svg',
+  bare: true,
+  light: { ground: '#1479ff', ink: '#ffffff' },
+  dark: { ground: '#4b9bff', ink: '#061426' },
+};
+
+// From otimusclinic.com (its home-screen icon).
+const otimusBrand: Brand = {
+  logo: '/logos/otimusclinic.png',
+  bare: true,
+  light: { ground: '#0e8f78', ink: '#ffffff' },
+  dark: { ground: '#2fd3b0', ink: '#03140f' },
+};
+
+// From orca.dev (logo.svg).
+const orcaBrand: Brand = {
+  logo: '/logos/orca.svg',
+  bare: true,
+  light: { ground: '#111111', ink: '#ffffff' },
+  dark: { ground: '#ecebe4', ink: '#111111' },
+};
+
+const backupBrand: Brand = {
+  icon: 'databaseBackup',
+  light: { ground: '#3f4a5a', ink: '#ffffff' },
+  dark: { ground: '#a3b1c4', ink: '#0f141b' },
+};
+
+// PostgreSQL elephant (Simple Icons, CC0) in PostgreSQL blue.
+const postgresBrand: Brand = {
+  logo: '/logos/postgresql.svg',
+  light: { ground: '#336791', ink: '#ffffff' },
+  dark: { ground: '#6b9bd1', ink: '#08131f' },
 };
 
 type Entry = { company: string; role: string; period: string; note: string };
@@ -56,7 +114,9 @@ export type Content = {
     summary: string;
     availability: string;
     emailCta: string;
-    meta: string;
+    githubCta: string;
+    linkedinCta: string;
+    meta: string[];
     avatarAlt: string;
   };
   services: { label: string; title: string; lead: string; items: Card[] };
@@ -96,7 +156,9 @@ const en: Content = {
       'I build and run SaaS products end to end: APIs, real-time messaging, background queues, web and mobile frontends, and the Kubernetes clusters they run on. Outside work I build open-source projects, led by Facilitu, a household finance app. I have been writing code since I was nine, and I care about keeping it clean, tested and ready to scale.',
     availability: 'Open to remote roles and freelance projects',
     emailCta: 'Email me',
-    meta: 'Curitiba, Brazil · UTC−3 · English and Portuguese',
+    githubCta: 'GitHub profile',
+    linkedinCta: 'LinkedIn profile',
+    meta: ['Curitiba, Brazil', 'UTC−3', 'English and Portuguese'],
     avatarAlt: 'Portrait of Jonas Berchol',
   },
   services: {
@@ -104,12 +166,12 @@ const en: Content = {
     title: 'Hire me for anything code',
     lead: 'Full-time role, contract or one-off project. If it runs on a server, a browser or a phone, I can build it, ship it and keep it running, or take over a legacy codebase and fix what is on fire.',
     items: [
-      { title: 'Backend and APIs', body: 'REST and WebSocket APIs, background jobs and third-party integrations that hold up under load.', tags: tags.backend },
-      { title: 'Web and mobile apps', body: 'Fast, maintainable frontends, from e-commerce and CRMs to internal dashboards and customer-facing products.', tags: tags.frontend },
-      { title: 'Messaging and bots', body: 'WhatsApp, Telegram, Instagram and Facebook channels, omnichannel inboxes, chatbots and automations.', tags: tags.messaging },
-      { title: 'Infrastructure and DevOps', body: 'Containers, clusters, CI/CD pipelines and cloud setups you can actually operate.', tags: tags.infra },
-      { title: 'Data', body: 'Schema design, migrations, imports and query tuning across relational and document stores.', tags: tags.data },
-      { title: 'Desktop and games', body: 'Native tools, overlays, game-server plugins and platform games for desktop and mobile, rooted in a technical degree in game programming.', tags: tags.desktop },
+      { title: 'Backend and APIs', body: 'REST and WebSocket APIs, background jobs and third-party integrations that hold up under load.', tags: tags.backend, icon: 'server' },
+      { title: 'Web and mobile apps', body: 'Fast, maintainable frontends, from e-commerce and CRMs to internal dashboards and customer-facing products.', tags: tags.frontend, icon: 'devices' },
+      { title: 'Messaging and bots', body: 'WhatsApp, Telegram, Instagram and Facebook channels, omnichannel inboxes, chatbots and automations.', tags: tags.messaging, icon: 'messages' },
+      { title: 'Infrastructure and DevOps', body: 'Containers, clusters, CI/CD pipelines and cloud setups you can actually operate.', tags: tags.infra, icon: 'cloud' },
+      { title: 'Data', body: 'Schema design, migrations, imports and query tuning across relational and document stores.', tags: tags.data, icon: 'database' },
+      { title: 'Desktop and games', body: 'Native tools, overlays, game-server plugins and platform games for desktop and mobile, rooted in a technical degree in game programming.', tags: tags.desktop, icon: 'gamepad' },
     ],
   },
   work: {
@@ -118,18 +180,21 @@ const en: Content = {
     items: [
       {
         name: 'ChatLabel',
+        brand: chatlabelBrand,
         kind: 'Omnichannel messaging SaaS · Hubcon',
         body: 'Hubcon’s large-scale, high-availability customer service platform. I work across the .NET backend, the React frontend, channel workers in Node.js and Go (WhatsApp, WhatsApp Cloud API, Telegram, Facebook, Infobip) and the Kubernetes infrastructure behind it.',
         tags: tags.chatlabel,
       },
       {
         name: 'Rapid',
+        brand: rapidBrand,
         kind: 'Marketing platform',
         body: 'Monorepo with a NestJS REST and Socket.IO API, BullMQ workers with a Bull Board UI, a React SPA and a shared domain library. Deployed on Kubernetes with self-hosted GitHub Actions runners.',
         tags: tags.rapid,
       },
       {
         name: 'OtimusClinic API',
+        brand: otimusBrand,
         kind: 'Healthcare integration',
         body: 'Integration API connecting the OtimusClinic platform to external services, rebuilt as a second version in TypeScript.',
         tags: tags.otimus,
@@ -151,6 +216,7 @@ const en: Content = {
       },
       {
         name: 'orca-messenger-relay',
+        brand: orcaBrand,
         kind: 'Telegram and WhatsApp relay',
         status: 'MIT',
         body: 'One Rust binary that connects Telegram and WhatsApp to an Orca bot, with WhatsApp on whatsapp-rust, whatsmeow or Baileys connectors. Messages from allowed senders reach the bot’s signed webhook in batches, with voice notes transcribed locally, and its replies, edits, deletes, stickers, locations, contacts and questions go back to the chat. Nothing is lost in a crash.',
@@ -159,6 +225,7 @@ const en: Content = {
       },
       {
         name: 'db-backup',
+        brand: backupBrand,
         kind: 'Encrypted backup container',
         status: 'MIT',
         body: 'Public multi-arch image on GHCR that backs up PostgreSQL, Redis, files and S3 buckets to Cloudflare R2, AWS S3, MinIO or a local directory. Archives are encrypted with age, so the host that makes them cannot read them, and every upload is read back and verified. Daily, weekly and monthly retention, one-command restores and Healthchecks alerts.',
@@ -167,6 +234,7 @@ const en: Content = {
       },
       {
         name: 'json-to-postgresql',
+        brand: postgresBrand,
         kind: 'Data import CLI',
         status: 'MIT',
         body: 'Imports JSON collections into PostgreSQL, auto-detecting column types and creating one table per collection.',
@@ -212,7 +280,9 @@ const pt: Content = {
       'Construo e opero produtos SaaS de ponta a ponta: APIs, mensageria em tempo real, filas, frontends web e mobile e os clusters Kubernetes onde tudo roda. Fora do trabalho, desenvolvo projetos open source, com destaque para o Facilitu, um app de finanças da família. Programo desde os nove anos e me dedico a manter o código limpo, testado e pronto para escalar.',
     availability: 'Disponível para vagas remotas e projetos freelance',
     emailCta: 'Mande um e-mail',
-    meta: 'Curitiba, Brasil · UTC−3 · Português e inglês',
+    githubCta: 'Perfil no GitHub',
+    linkedinCta: 'Perfil no LinkedIn',
+    meta: ['Curitiba, Brasil', 'UTC−3', 'Português e inglês'],
     avatarAlt: 'Foto de Jonas Berchol',
   },
   services: {
@@ -220,12 +290,12 @@ const pt: Content = {
     title: 'Me contrate para qualquer coisa de código',
     lead: 'Vaga CLT ou PJ, contrato ou projeto pontual. Se roda em servidor, navegador ou celular, eu construo, coloco no ar e mantenho funcionando, ou assumo um sistema legado e apago o incêndio.',
     items: [
-      { title: 'Backend e APIs', body: 'APIs REST e WebSocket, jobs em segundo plano e integrações com terceiros que aguentam carga.', tags: tags.backend },
-      { title: 'Apps web e mobile', body: 'Frontends rápidos e fáceis de manter, de e-commerce e CRMs a painéis internos e produtos para o cliente final.', tags: tags.frontend },
-      { title: 'Mensageria e bots', body: 'Canais de WhatsApp, Telegram, Instagram e Facebook, atendimento omnichannel, chatbots e automações.', tags: tags.messaging },
-      { title: 'Infraestrutura e DevOps', body: 'Containers, clusters, pipelines de CI/CD e ambientes em nuvem que dá para operar de verdade.', tags: tags.infra },
-      { title: 'Dados', body: 'Modelagem, migrações, importações e otimização de consultas em bancos relacionais e de documentos.', tags: tags.data },
-      { title: 'Desktop e jogos', body: 'Ferramentas nativas, overlays, plugins para servidores de jogos e jogos de plataforma para desktop e celular, com formação técnica em programação de jogos.', tags: tags.desktop },
+      { title: 'Backend e APIs', body: 'APIs REST e WebSocket, jobs em segundo plano e integrações com terceiros que aguentam carga.', tags: tags.backend, icon: 'server' },
+      { title: 'Apps web e mobile', body: 'Frontends rápidos e fáceis de manter, de e-commerce e CRMs a painéis internos e produtos para o cliente final.', tags: tags.frontend, icon: 'devices' },
+      { title: 'Mensageria e bots', body: 'Canais de WhatsApp, Telegram, Instagram e Facebook, atendimento omnichannel, chatbots e automações.', tags: tags.messaging, icon: 'messages' },
+      { title: 'Infraestrutura e DevOps', body: 'Containers, clusters, pipelines de CI/CD e ambientes em nuvem que dá para operar de verdade.', tags: tags.infra, icon: 'cloud' },
+      { title: 'Dados', body: 'Modelagem, migrações, importações e otimização de consultas em bancos relacionais e de documentos.', tags: tags.data, icon: 'database' },
+      { title: 'Desktop e jogos', body: 'Ferramentas nativas, overlays, plugins para servidores de jogos e jogos de plataforma para desktop e celular, com formação técnica em programação de jogos.', tags: tags.desktop, icon: 'gamepad' },
     ],
   },
   work: {
@@ -234,18 +304,21 @@ const pt: Content = {
     items: [
       {
         name: 'ChatLabel',
+        brand: chatlabelBrand,
         kind: 'SaaS de mensageria omnichannel · Hubcon',
         body: 'Plataforma de atendimento da Hubcon, de alta escala e alta disponibilidade. Atuo no backend .NET, no frontend React, nos workers de canais em Node.js e Go (WhatsApp, WhatsApp Cloud API, Telegram, Facebook, Infobip) e na infraestrutura Kubernetes.',
         tags: tags.chatlabel,
       },
       {
         name: 'Rapid',
+        brand: rapidBrand,
         kind: 'Plataforma de marketing',
         body: 'Monorepo com API NestJS REST e Socket.IO, workers BullMQ com painel Bull Board, SPA em React e uma biblioteca de domínio compartilhada. Roda em Kubernetes com runners próprios do GitHub Actions.',
         tags: tags.rapid,
       },
       {
         name: 'OtimusClinic API',
+        brand: otimusBrand,
         kind: 'Integração na área da saúde',
         body: 'API que integra a plataforma OtimusClinic a serviços externos, reescrita em TypeScript na segunda versão.',
         tags: tags.otimus,
@@ -267,6 +340,7 @@ const pt: Content = {
       },
       {
         name: 'orca-messenger-relay',
+        brand: orcaBrand,
         kind: 'Relay de Telegram e WhatsApp',
         status: 'MIT',
         body: 'Um único binário em Rust que conecta Telegram e WhatsApp a um bot do Orca, com WhatsApp via conectores whatsapp-rust, whatsmeow ou Baileys. As mensagens de remetentes autorizados chegam em lotes ao webhook assinado do bot, com áudios transcritos localmente, e as respostas, edições, exclusões, figurinhas, localizações, contatos e perguntas do bot voltam para a conversa. Nada se perde numa queda.',
@@ -275,6 +349,7 @@ const pt: Content = {
       },
       {
         name: 'db-backup',
+        brand: backupBrand,
         kind: 'Container de backup criptografado',
         status: 'MIT',
         body: 'Imagem pública multi-arquitetura no GHCR que faz backup de PostgreSQL, Redis, arquivos e buckets S3 para Cloudflare R2, AWS S3, MinIO ou um diretório local. Os arquivos são criptografados com age, então o host que gera o backup não consegue lê-lo, e cada upload é relido e verificado. Retenção diária, semanal e mensal, restauração com um comando e alertas do Healthchecks.',
@@ -283,6 +358,7 @@ const pt: Content = {
       },
       {
         name: 'json-to-postgresql',
+        brand: postgresBrand,
         kind: 'CLI de importação de dados',
         status: 'MIT',
         body: 'Importa coleções JSON para o PostgreSQL, detectando os tipos das colunas e criando uma tabela por coleção.',

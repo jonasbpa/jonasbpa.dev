@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import type { Brand } from '../data/site';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const size = brand.bare ? 22 : 16;
+---
+
+<span class:list={['mark', { light: brand.fullColor && !brand.bare, bare: brand.bare }]} aria-hidden="true">
+  {
+    brand.mark ? (
+      <svg class="glyph" viewBox="0 0 32 32" width="22" height="22">
+        <path d={brand.mark} />
+      </svg>
+    ) : brand.logo && brand.fullColor ? (
+      <img src={brand.logo} alt="" width={size} height={size} loading="lazy" decoding="async" />
+    ) : brand.logo ? (
+      <span class="logo" style={`--logo:url(${brand.logo});width:${size}px;height:${size}px`} />
+    ) : (
+      brand.icon && <Icon name={brand.icon} size={14} />
+    )
+  }
+</span>
+
+<style>
+  .mark {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+  .mark.light {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+  .mark.bare {
+    background: none;
+    border-radius: 0;
+    color: var(--brand);
+  }
+  .glyph {
+    display: block;
+    fill: currentColor;
+  }
+  .mark img {
+    display: block;
+  }
+  .logo {
+    background: currentColor;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+  }
+  @media (prefers-color-scheme: dark) {
+    /* Lift full-color logos drawn for light grounds so they stay readable. */
+    .mark.bare img {
+      filter: brightness(1.7) saturate(1.1);
+    }
+  }
+</style>
