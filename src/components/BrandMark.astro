@@ -8,10 +8,9 @@ interface Props {
 
 const { brand } = Astro.props;
 const size = brand.bare ? 22 : 16;
-const width = brand.logoWidth ?? size;
 ---
 
-<span class:list={['mark', { light: brand.fullColor && !brand.bare, bare: brand.bare }]} style={brand.bare && `width:${width}px`} aria-hidden="true">
+<span class:list={['mark', { light: brand.fullColor && !brand.bare, bare: brand.bare }]} aria-hidden="true">
   {
     brand.mark ? (
       <svg class="glyph" viewBox="0 0 32 32" width="22" height="22">
@@ -20,7 +19,7 @@ const width = brand.logoWidth ?? size;
     ) : brand.logo && brand.fullColor ? (
       <img src={brand.logo} alt="" width={size} height={size} loading="lazy" decoding="async" />
     ) : brand.logo ? (
-      <span class="logo" style={`--logo:url(${brand.logo});width:${width}px;height:${size}px`} />
+      <span class="logo" style={`--logo:url(${brand.logo});width:${size}px;height:${size}px`} />
     ) : (
       brand.icon && <Icon name={brand.icon} size={14} />
     )

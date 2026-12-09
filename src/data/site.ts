@@ -37,14 +37,13 @@ export type Project = {
  * one of a monogram path (32x32 box), a local logo asset (drawn as a mask in
  * the ink color, or as-is on a white tile when `fullColor` is set) or an icon
  * from the site set. A `bare` logo drops the tile and is drawn transparent in
- * the ground color (or as-is when `fullColor`), `logoWidth` px wide.
+ * the ground color (or as-is when `fullColor`).
  */
 export type Brand = {
   mark?: string;
   logo?: string;
   fullColor?: boolean;
   bare?: boolean;
-  logoWidth?: number;
   icon?: IconName;
   light: { ground: string; ink: string };
   dark: { ground: string; ink: string };
@@ -86,7 +85,6 @@ const otimusBrand: Brand = {
 const orcaBrand: Brand = {
   logo: '/logos/orca.svg',
   bare: true,
-  logoWidth: 30,
   light: { ground: '#111111', ink: '#ffffff' },
   dark: { ground: '#ecebe4', ink: '#111111' },
 };
