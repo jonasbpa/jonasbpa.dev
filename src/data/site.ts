@@ -56,6 +56,8 @@ export type Content = {
     summary: string;
     availability: string;
     emailCta: string;
+    githubCta: string;
+    linkedinCta: string;
     meta: string;
     avatarAlt: string;
   };
@@ -96,6 +98,8 @@ const en: Content = {
       'I build and run SaaS products end to end: APIs, real-time messaging, background queues, web and mobile frontends, and the Kubernetes clusters they run on. Outside work I build open-source projects, led by Facilitu, a household finance app. I have been writing code since I was nine, and I care about keeping it clean, tested and ready to scale.',
     availability: 'Open to remote roles and freelance projects',
     emailCta: 'Email me',
+    githubCta: 'GitHub profile',
+    linkedinCta: 'LinkedIn profile',
     meta: 'Curitiba, Brazil · UTC−3 · English and Portuguese',
     avatarAlt: 'Portrait of Jonas Berchol',
   },
@@ -212,6 +216,8 @@ const pt: Content = {
       'Construo e opero produtos SaaS de ponta a ponta: APIs, mensageria em tempo real, filas, frontends web e mobile e os clusters Kubernetes onde tudo roda. Fora do trabalho, desenvolvo projetos open source, com destaque para o Facilitu, um app de finanças da família. Programo desde os nove anos e me dedico a manter o código limpo, testado e pronto para escalar.',
     availability: 'Disponível para vagas remotas e projetos freelance',
     emailCta: 'Mande um e-mail',
+    githubCta: 'Perfil no GitHub',
+    linkedinCta: 'Perfil no LinkedIn',
     meta: 'Curitiba, Brasil · UTC−3 · Português e inglês',
     avatarAlt: 'Foto de Jonas Berchol',
   },
