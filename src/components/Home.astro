@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { content, links, paths, type Lang } from '../data/site';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { content, links, paths, type Brand, type Lang } from '../data/site';
+import type { IconName } from '../data/icons';
 
 interface Props {
   lang: Lang;
@@ -11,6 +14,10 @@ const t = content[lang];
 const other: Lang = lang === 'en' ? 'pt' : 'en';
 const mailto = `mailto:${links.email}?subject=${encodeURIComponent(t.contact.subject)}`;
 const year = new Date().getFullYear();
+const metaIcons: IconName[] = ['pin', 'clock', 'languages'];
+const brandStyle = (b?: Brand) =>
+  b &&
+  `--brand-light:${b.light.ground};--brand-ink-light:${b.light.ink};--brand-dark:${b.dark.ground};--brand-ink-dark:${b.dark.ink}`;
 ---
 
 <Layout lang={lang}>
@@ -33,30 +40,32 @@ const year = new Date().getFullYear();
       <div class="hero-text">
         <p class="status mono"><span class="dot" aria-hidden="true"></span>{t.hero.availability}</p>
         <h1>
-          {links.name}
+          <span class="name">{links.name}<Icon name="code" size={40} class="name-mark" /></span>
           <span class="role">{t.hero.role}</span>
           <span class="tagline">{t.hero.tagline}</span>
         </h1>
         <p class="summary">{t.hero.summary}</p>
         <div class="actions">
           <a class="btn icon primary" href={mailto} aria-label={t.hero.emailCta} title={t.hero.emailCta}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
+            <Icon name="mail" size={20} />
           </a>
           <a class="btn icon" href={links.github} rel="me noopener" target="_blank" aria-label={t.hero.githubCta} title={t.hero.githubCta}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" />
-            </svg>
+            <Icon name="github" size={20} />
           </a>
           <a class="btn icon" href={links.linkedin} rel="me noopener" target="_blank" aria-label={t.hero.linkedinCta} title={t.hero.linkedinCta}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-            </svg>
+            <Icon name="linkedin" size={20} />
           </a>
         </div>
-        <p class="meta mono">{t.hero.meta}</p>
+        <ul class="meta mono">
+          {
+            t.hero.meta.map((item, i) => (
+              <li>
+                <Icon name={metaIcons[i]} size={14} />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <img class="avatar" src="/avatar.jpg" alt={t.hero.avatarAlt} width="400" height="400" />
     </section>
@@ -69,7 +78,12 @@ const year = new Date().getFullYear();
         {
           t.services.items.map((s) => (
             <article class="card">
-              <h3>{s.title}</h3>
+              <h3 class="service-title">
+                <span class="service-icon">
+                  <Icon name={s.icon} size={18} />
+                </span>
+                {s.title}
+              </h3>
               <p>{s.body}</p>
               <ul class="tags">
                 {s.tags.map((tag) => (
@@ -88,9 +102,12 @@ const year = new Date().getFullYear();
       <div class="grid">
         {
           t.work.items.map((p) => (
-            <article class="card row">
+            <article class:list={['card', 'row', { branded: p.brand }]} style={brandStyle(p.brand)}>
               <div class="row-head">
-                <h3>{p.name}</h3>
+                <h3 class="project-name">
+                  {p.brand && <BrandMark brand={p.brand} />}
+                  {p.name}
+                </h3>
                 <p class="kind mono">{p.kind}</p>
               </div>
               <div>
@@ -115,22 +132,14 @@ const year = new Date().getFullYear();
           t.products.items.map((p) => (
             <article
               class:list={['card', { branded: p.brand }]}
-              style={
-                p.brand &&
-                `--brand-light:${p.brand.light.ground};--brand-ink-light:${p.brand.light.ink};--brand-dark:${p.brand.dark.ground};--brand-ink-dark:${p.brand.dark.ink}`
-              }
+              style={brandStyle(p.brand)}
             >
               <div class="card-top">
                 <p class="kind mono">{p.kind}</p>
                 {p.status && <p class="badge mono">{p.status}</p>}
               </div>
               <h3 class="project-name">
-                {p.brand && (
-                  <svg class="mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-                    <rect class="mark-ground" width="32" height="32" rx="7" />
-                    <path class="mark-ink" d={p.brand.mark} />
-                  </svg>
-                )}
+                {p.brand && <BrandMark brand={p.brand} />}
                 {p.href ? (
                   <a href={p.href} target="_blank" rel="noopener">
                     {p.name} <span aria-hidden="true">↗</span>
@@ -196,9 +205,13 @@ const year = new Date().getFullYear();
 
   <footer class="container footer mono">
     <p>© {year} {links.name}</p>
-    <p>
-      <a href={links.github} rel="me noopener" target="_blank">GitHub</a> ·
-      <a href={links.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+    <p class="social">
+      <a href={links.github} rel="me noopener" target="_blank" aria-label={t.hero.githubCta} title={t.hero.githubCta}>
+        <Icon name="github" size={18} />
+      </a>
+      <a href={links.linkedin} rel="me noopener" target="_blank" aria-label={t.hero.linkedinCta} title={t.hero.linkedinCta}>
+        <Icon name="linkedin" size={18} />
+      </a>
     </p>
   </footer>
 </Layout>
@@ -330,7 +343,7 @@ const year = new Date().getFullYear();
   .btn.icon {
     justify-content: center;
   }
-  .btn.icon svg {
+  .btn.icon :global(svg) {
     display: block;
   }
   .btn:hover {
@@ -342,9 +355,49 @@ const year = new Date().getFullYear();
     border-color: var(--accent);
   }
   .meta {
-    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
     font-size: 0.78rem;
     color: var(--muted);
+  }
+  .meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meta :global(.icon) {
+    flex: none;
+    color: var(--accent);
+    opacity: 0.85;
+  }
+  .name :global(.name-mark) {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-left: 0.22em;
+    vertical-align: 0.02em;
+    color: var(--accent);
+    stroke-width: 2.5;
+  }
+  .service-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .service-icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--accent);
   }
   .avatar {
     width: 160px;
@@ -472,15 +525,6 @@ const year = new Date().getFullYear();
   .card.branded h3 a:hover {
     color: var(--brand);
   }
-  .mark {
-    flex: none;
-  }
-  .mark-ground {
-    fill: var(--brand);
-  }
-  .mark-ink {
-    fill: var(--brand-ink);
-  }
   .card .badge {
     font-size: 0.7rem;
     color: var(--accent);
@@ -569,6 +613,7 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 8px;
     padding-top: 24px;
     padding-bottom: 40px;
@@ -577,6 +622,17 @@ const year = new Date().getFullYear();
   }
   .footer a {
     text-decoration: none;
+  }
+  .social {
+    display: flex;
+    gap: 6px;
+  }
+  .social a {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
   }
   .footer a:hover {
     color: var(--text);
