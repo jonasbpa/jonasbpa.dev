@@ -100,12 +100,24 @@ const year = new Date().getFullYear();
       <div class="grid two">
         {
           t.products.items.map((p) => (
-            <article class="card">
+            <article
+              class:list={['card', { branded: p.brand }]}
+              style={
+                p.brand &&
+                `--brand-light:${p.brand.light.ground};--brand-ink-light:${p.brand.light.ink};--brand-dark:${p.brand.dark.ground};--brand-ink-dark:${p.brand.dark.ink}`
+              }
+            >
               <div class="card-top">
                 <p class="kind mono">{p.kind}</p>
                 {p.status && <p class="badge mono">{p.status}</p>}
               </div>
-              <h3>
+              <h3 class="project-name">
+                {p.brand && (
+                  <svg class="mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                    <rect class="mark-ground" width="32" height="32" rx="7" />
+                    <path class="mark-ink" d={p.brand.mark} />
+                  </svg>
+                )}
                 {p.href ? (
                   <a href={p.href} target="_blank" rel="noopener">
                     {p.name} <span aria-hidden="true">↗</span>
@@ -417,6 +429,38 @@ const year = new Date().getFullYear();
   }
   .card-top .kind {
     margin: 0;
+  }
+  .project-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card.branded {
+    --brand: var(--brand-dark);
+    --brand-ink: var(--brand-ink-dark);
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  }
+  @media (prefers-color-scheme: light) {
+    .card.branded {
+      --brand: var(--brand-light);
+      --brand-ink: var(--brand-ink-light);
+    }
+  }
+  .card.branded .badge {
+    color: var(--brand);
+    border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  }
+  .card.branded h3 a:hover {
+    color: var(--brand);
+  }
+  .mark {
+    flex: none;
+  }
+  .mark-ground {
+    fill: var(--brand);
+  }
+  .mark-ink {
+    fill: var(--brand-ink);
   }
   .card .badge {
     font-size: 0.7rem;

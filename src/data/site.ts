@@ -27,6 +27,21 @@ export type Project = {
   tags: string[];
   href?: string;
   status?: string;
+  brand?: Brand;
+};
+
+/** A project's own identity: a square monogram and its brand colors per theme. */
+export type Brand = {
+  mark: string;
+  light: { ground: string; ink: string };
+  dark: { ground: string; ink: string };
+};
+
+// From jonasbpa/facilitu (apps/web/public/favicon.svg and its brand tokens).
+const facilituBrand: Brand = {
+  mark: 'M10 7H23V11.5H14.5V14.5H21.5V18.5H14.5V25H10Z',
+  light: { ground: '#0b6b4f', ink: '#ffffff' },
+  dark: { ground: '#3dbb8c', ink: '#04140e' },
 };
 
 type Entry = { company: string; role: string; period: string; note: string };
@@ -127,6 +142,7 @@ const en: Content = {
     items: [
       {
         name: 'Facilitu',
+        brand: facilituBrand,
         kind: 'Household finance app',
         status: 'AGPL-3.0',
         body: 'Self-hosted finance for Brazilian families: accounts, credit card bills and installments, budgets, goals and cash flow forecasts, shared within the household while private accounts stay private. Optional Open Finance sync through Pluggy and an AI assistant. Web app and Android.',
@@ -242,6 +258,7 @@ const pt: Content = {
     items: [
       {
         name: 'Facilitu',
+        brand: facilituBrand,
         kind: 'App de finanças da família',
         status: 'AGPL-3.0',
         body: 'Finanças self-hosted para famílias brasileiras: contas, faturas e parcelas do cartão, orçamentos, metas e previsão de fluxo de caixa, compartilhados pela família sem expor as contas privadas. Sincronização opcional via Open Finance com a Pluggy e assistente de IA. App web e Android.',
