@@ -36,12 +36,15 @@ export type Project = {
  * A project's identity: a square tile in its brand colors per theme, holding
  * one of a monogram path (32x32 box), a local logo asset (drawn as a mask in
  * the ink color, or as-is on a white tile when `fullColor` is set) or an icon
- * from the site set.
+ * from the site set. A `bare` logo drops the tile and is drawn transparent in
+ * the ground color (or as-is when `fullColor`), `logoWidth` px wide.
  */
 export type Brand = {
   mark?: string;
   logo?: string;
   fullColor?: boolean;
+  bare?: boolean;
+  logoWidth?: number;
   icon?: IconName;
   light: { ground: string; ink: string };
   dark: { ground: string; ink: string };
@@ -58,6 +61,7 @@ const facilituBrand: Brand = {
 const chatlabelBrand: Brand = {
   logo: '/logos/chatlabel.png',
   fullColor: true,
+  bare: true,
   light: { ground: '#0a3fd8', ink: '#ffffff' },
   dark: { ground: '#4d7dff', ink: '#ffffff' },
 };
@@ -65,6 +69,7 @@ const chatlabelBrand: Brand = {
 // From the Rapid frontend (apps/mkt-frontend/public/assets/images/logo/rapid-icon-outline.svg).
 const rapidBrand: Brand = {
   logo: '/logos/rapid.svg',
+  bare: true,
   light: { ground: '#1479ff', ink: '#ffffff' },
   dark: { ground: '#4b9bff', ink: '#061426' },
 };
@@ -72,6 +77,7 @@ const rapidBrand: Brand = {
 // From otimusclinic.com (its home-screen icon).
 const otimusBrand: Brand = {
   logo: '/logos/otimusclinic.png',
+  bare: true,
   light: { ground: '#0e8f78', ink: '#ffffff' },
   dark: { ground: '#2fd3b0', ink: '#03140f' },
 };
@@ -79,6 +85,8 @@ const otimusBrand: Brand = {
 // From orca.dev (logo.svg).
 const orcaBrand: Brand = {
   logo: '/logos/orca.svg',
+  bare: true,
+  logoWidth: 30,
   light: { ground: '#111111', ink: '#ffffff' },
   dark: { ground: '#ecebe4', ink: '#111111' },
 };
